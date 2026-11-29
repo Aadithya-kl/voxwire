@@ -71,6 +71,8 @@ async def signaling(websocket: WebSocket, session_id: str):
             if pipeline.failed:
                 sessions.ai_errors_total += 1
                 reason = "ai_error"
+            elif pipeline.silence_timed_out:
+                reason = "silence"
             await pipeline.stop()
         if sfu_ready:
             await pion.end_session(session_id)
